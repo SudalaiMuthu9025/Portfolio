@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudalai Muthu A — Python Developer · Full Stack · Security Engineer</title>
+  <meta name="description" content="Portfolio of Sudalai Muthu A — Python Developer, Full Stack Engineer, and Penetration Tester building secure, scalable applications." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP, ScrollTrigger, Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ─── Ambient Gradient Orbs ─── -->
+  <div class="ambient-glow" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ─── Preloader ─── -->
+  <div id="preloader" aria-hidden="true">
+    <div class="pre-inner">
+      <div class="pre-logo">{ SM }</div>
+      <svg class="pre-ring" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="46"/>
+      </svg>
+      <span class="pre-text" role="status">LOADING PORTFOLIO...</span>
+    </div>
+  </div>
+
+  <!-- ─── Custom Cursor ─── -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ─── Scroll Progress ─── -->
+  <div id="scroll-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <!-- ─── Navigation ─── -->
+  <nav id="nav" aria-label="Main navigation">
+    <a href="#hero" class="nav-brand" aria-label="Home">{ SM }</a>
+    <div class="nav-links" role="menubar">
+      <a href="#about" class="nav-link" role="menuitem">About</a>
+      <a href="#skills" class="nav-link" role="menuitem">Skills</a>
+      <a href="#projects" class="nav-link" role="menuitem">Projects</a>
+      <a href="#experience" class="nav-link" role="menuitem">Experience</a>
+      <a href="#credentials" class="nav-link" role="menuitem">Credentials</a>
+      <a href="#contact" class="nav-link" role="menuitem">Contact</a>
+    </div>
+    <button id="menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ─── Mobile Nav Overlay ─── -->
+  <div id="mobile-nav" aria-hidden="true">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#credentials">Credentials</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       SECTION 1 — HERO
+  ════════════════════════════════════════════════ -->
+  <section id="hero" class="scene" aria-label="Hero">
+    <div class="grid-dots"></div>
+    <div class="hero-inner">
+      <div class="hero-headline">
+        <div class="console-tag" aria-hidden="true">
+          <span class="tag-accent">//</span>
+          <span class="typing-text">building_the_future()</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="split-line"><span class="word">Sudalai</span></span>
+          <span class="split-line"><span class="word gradient-text">Muthu A</span></span>
+        </h1>
+        <div class="hero-badge-row">
+          <span class="badge">Python Developer</span>
+          <span class="badge">Full Stack Engineer</span>
+          <span class="badge">Penetration Tester</span>
+        </div>
+        <p class="hero-lead">Certified Ethical Hacker and B.Tech IT graduate blending offensive security expertise with full-stack development to build secure, scalable applications.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">View My Work</a>
+          <a href="resume.html" target="_blank" class="btn-outline">View Resume</a>
+        </div>
+      </div>
+
+      <!-- Interactive Python REPL -->
+      <div class="repl-container">
+        <div class="repl-header">
+          <div class="repl-dots">
+            <span class="dot-red"></span>
+            <span class="dot-yellow"></span>
+            <span class="dot-green"></span>
+          </div>
+          <span class="repl-title">python3 — portfolio_repl.py</span>
+        </div>
+        <div class="repl-body" role="log" aria-live="polite">
+          <div class="repl-output">
+            <p class="repl-log">Python 3.12 &middot; Portfolio REPL v1.0</p>
+            <p class="repl-log hint">Type <span class="kw">help()</span> for available commands.</p>
+            <p class="repl-log">&nbsp;</p>
+          </div>
+          <div class="repl-prompt-line">
+            <span class="prompt-sym">&gt;&gt;&gt;</span>
+            <input type="text" class="repl-input" autofocus autocomplete="off" spellcheck="false" aria-label="Python REPL input" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       SECTION 2 — ABOUT ME
+  ════════════════════════════════════════════════ -->
+  <section id="about" class="scene scene--pad" aria-label="About Me">
+    <div class="scene-inner">
+      <header class="scene-header">
+        <span class="scene-num">01</span>
+        <h2 class="scene-title">About Me</h2>
+        <div class="header-line"></div>
+      </header>
+
+      <div class="about-grid">
+        <!-- Bio -->
+        <div class="about-bio fade-in">
+          <h3>Developer · Engineer · Security Specialist</h3>
+          <p>I am a <strong>B.Tech Information Technology</strong> graduate with a passion for building robust applications and breaking them to make them stronger.</p>
+          <p>My expertise spans <strong>Python development</strong>, <strong>full-stack engineering</strong> with React and Node.js, and <strong>penetration testing</strong> with deep OWASP Top 10 knowledge.</p>
+          <p>From crafting anti-spoofing biometric systems to building secure web applications and automating vulnerability assessments, I bring a security-first mindset to every line of code.</p>
+        </div>
+
+        <!-- Profile Photo -->
+        <div class="about-photo fade-in">
+          <div class="photo-frame">
+            <img src="assets/profile.jpg" alt="Sudalai Muthu A" class="profile-image" />
+            <div class="photo-badge">
+              <span class="badge-dot"></span>
+              <span class="badge-label">Available for hire</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics -->
+        <div class="about-metrics fade-in">
+          <div class="metric-card" data-value="3" data-suffix="+">
+            <span class="metric-num">0+</span>
+            <span class="metric-tag">Projects Delivered</span>
+          </div>
+          <div class="metric-card" data-value="95" data-suffix="%">
+            <span class="metric-num">0%</span>
+            <span class="metric-tag">Test Coverage</span>
+          </div>
+          <div class="metric-card" data-value="5" data-suffix="+">
+            <span class="metric-num">0+</span>
+            <span class="metric-tag">Vulnerabilities Fixed</span>
+          </div>
+          <div class="metric-card" data-value="30" data-suffix=" FPS">
+            <span class="metric-num">0 FPS</span>
+            <span class="metric-tag">Real-time Processing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       SECTION 3 — SKILLS & EXPERTISE
+  ════════════════════════════════════════════════ -->
+  <section id="skills" class="scene scene--pad scene--alt" aria-label="Skills">
+    <div class="scene-inner">
+      <header class="scene-header">
+        <span class="scene-num">02</span>
+        <h2 class="scene-title">Skills & Expertise</h2>
+        <div class="header-line"></div>
+      </header>
+    </div>
+
+    <div class="skills-carousel-wrap">
+      <div class="skills-carousel">
+        <article class="skill-card">
+          <span class="skill-icon">🐍</span>
+          <h3>Python Development</h3>
+          <div class="skill-tags">
+            <span>Python</span><span>Exploit Scripting</span><span>Automation</span>
+            <span>Data Processing</span><span>OpenCV</span><span>MediaPipe</span>
+            <span>JSON Parsing</span><span>Scripting</span>
+          </div>
+        </article>
+
+        <article class="skill-card">
+          <span class="skill-icon">⚡</span>
+          <h3>Full Stack Development</h3>
+          <div class="skill-tags">
+            <span>React.js</span><span>Node.js</span><span>Express</span>
+            <span>REST APIs</span><span>HTML/CSS</span><span>JavaScript</span>
+            <span>Component Architecture</span><span>State Management</span>
+          </div>
+        </article>
+
+        <article class="skill-card">
+          <span class="skill-icon">🛡️</span>
+          <h3>Penetration Testing</h3>
+          <div class="skill-tags">
+            <span>VAPT</span><span>OWASP Top 10</span><span>Reconnaissance</span>
+            <span>Chain Discovery</span><span>Exploitation</span>
+            <span>Privilege Escalation</span><span>SAST/DAST</span><span>Post-Exploitation</span>
+          </div>
+        </article>
+
+        <article class="skill-card">
+          <span class="skill-icon">🔧</span>
+          <h3>Security Tools</h3>
+          <div class="skill-tags">
+            <span>Kali Linux</span><span>Nmap</span><span>Burp Suite</span>
+            <span>Wireshark</span><span>Metasploit</span><span>Dirb/Gobuster</span>
+            <span>John the Ripper</span><span>Nikto</span><span>Netcat</span>
+          </div>
+        </article>
+
+        <article class="skill-card">
+          <span class="skill-icon">⚙️</span>
+          <h3>Automation & Scripting</h3>
+          <div class="skill-tags">
+            <span>VAPT Automation</span><span>Scan Normalization</span>
+            <span>Risk Prioritization</span><span>Bash/Shell</span>
+            <span>SQL Injection Testing</span><span>Input Sanitization</span>
+          </div>
+        </article>
+
+        <article class="skill-card">
+          <span class="skill-icon">🌐</span>
+          <h3>Networking</h3>
+          <div class="skill-tags">
+            <span>TCP/IP</span><span>OSI Model</span><span>DNS</span>
+            <span>HTTP/HTTPS</span><span>SSH</span><span>FTP</span>
+            <span>Subnetting</span><span>Packet Analysis</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       SECTION 4 — FEATURED PROJECTS
+  ════════════════════════════════════════════════ -->
+  <section id="projects" class="scene scene--pad" aria-label="Projects">
+    <div class="scene-inner">
+      <header class="scene-header">
+        <span class="scene-num">03</span>
+        <h2 class="scene-title">Featured Projects</h2>
+        <div class="header-line"></div>
+      </header>
+    </div>
+
+    <div class="projects-display">
+      <!-- Project 1 — FabioPay -->
+      <article class="project-card fade-in">
+        <div class="project-visual">
+          <img src="assets/fabiopay.png" alt="FabioPay biometric security app" loading="lazy" />
+          <div class="project-glow"></div>
+        </div>
+        <div class="project-info">
+          <div class="project-tag-row">
+            <span class="project-tag tag-python">Python</span>
+            <span class="project-tag tag-highlight">Published Paper</span>
+          </div>
+          <h3>FabioPay</h3>
+          <p class="project-subtitle">Anti-Spoofing Biometric Payment System — 2026</p>
+          <div class="project-desc">
+            <p>An active liveness verification system designed to prevent photo, video replay, and deepfake attacks on payment authorization.</p>
+            <ul>
+              <li>Built with <strong>Python, MediaPipe, and OpenCV</strong> for real-time 468-point 3D facial mesh tracking.</li>
+              <li>Implements a <strong>"Simon Says" challenge model</strong> requiring random physical gestures for verification.</li>
+              <li>Tracks EAR (Eye Aspect Ratio), MAR (Mouth Aspect Ratio), and head pose at <strong>30 FPS</strong>.</li>
+              <li>Adaptive threat escalation adjusts challenge difficulty based on transaction value.</li>
+            </ul>
+          </div>
+          <div class="project-tech">
+            <span>Python</span><span>MediaPipe</span><span>OpenCV</span><span>Biometrics</span><span>Machine Learning</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 — Nox Gallery -->
+      <article class="project-card project-card--reverse fade-in">
+        <div class="project-visual">
+          <img src="assets/nox_gallery.png" alt="Nox Gallery secure web app" loading="lazy" />
+          <div class="project-glow"></div>
+        </div>
+        <div class="project-info">
+          <div class="project-tag-row">
+            <span class="project-tag tag-fullstack">Full Stack</span>
+            <span class="project-tag tag-security">OWASP Compliant</span>
+          </div>
+          <h3>Nox Gallery</h3>
+          <p class="project-subtitle">Secure Full Stack Image Storage Vault — 2025</p>
+          <div class="project-desc">
+            <p>A full-stack web application for secure image storage with strict input validation and comprehensive security.</p>
+            <ul>
+              <li>Built with <strong>React.js, Node.js, and Express</strong> with secure REST API architecture.</li>
+              <li>Achieved <strong>100% OWASP compliance</strong> through extensive vulnerability testing.</li>
+              <li>Mitigated XSS with customized Content Security Policy (CSP) headers.</li>
+              <li>Eliminated SQL Injection vectors with parameterized queries across all endpoints.</li>
+            </ul>
+          </div>
+          <div class="project-tech">
+            <span>React.js</span><span>Node.js</span><span>Express</span><span>REST API</span><span>CSP</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3 — Baxsys -->
+      <article class="project-card fade-in">
+        <div class="project-visual">
+          <img src="assets/baxsys.png" alt="Baxsys data processing dashboard" loading="lazy" />
+          <div class="project-glow"></div>
+        </div>
+        <div class="project-info">
+          <div class="project-tag-row">
+            <span class="project-tag tag-python">Python</span>
+            <span class="project-tag">Data Engineering</span>
+          </div>
+          <h3>Baxsys</h3>
+          <p class="project-subtitle">Soil Parameter Intelligence & Data Pipeline — 2024</p>
+          <div class="project-desc">
+            <p>A Python data processing pipeline with robust input validation and error handling for agricultural intelligence.</p>
+            <ul>
+              <li>Built entirely in <strong>Python</strong> with comprehensive data validation and sanitization.</li>
+              <li>Achieved <strong>95% output formatting accuracy</strong> through strict schema enforcement.</li>
+              <li>Implemented injection-resistant input parsing across all structured data inputs.</li>
+              <li>Engineered silent failure boundaries preventing internal stack trace exposure.</li>
+            </ul>
+          </div>
+          <div class="project-tech">
+            <span>Python</span><span>Data Processing</span><span>Input Validation</span><span>Schema Design</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       SECTION 5 — EXPERIENCE
+  ════════════════════════════════════════════════ -->
+  <section id="experience" class="scene scene--pad scene--alt" aria-label="Experience">
+    <div class="scene-inner">
+      <header class="scene-header">
+        <span class="scene-num">04</span>
+        <h2 class="scene-title">Experience</h2>
+        <div class="header-line"></div>
+      </header>
+
+      <div class="timeline">
+        <!-- Cyart -->
+        <div class="timeline-item fade-in">
+          <div class="tl-dot"></div>
+          <div class="timeline-card">
+            <span class="tl-date">2026 — Present</span>
+            <h3>VAPT Intern</h3>
+            <h4>Cyart</h4>
+            <ul>
+              <li>Conducted end-to-end VAPT assessments across web applications, networks, and infrastructure.</li>
+              <li>Built a Python security tool for automated reconnaissance and <strong>exploit sequence chaining</strong>.</li>
+              <li>Engineered a JSON ingestion script to normalize raw scan results into structured reports.</li>
+              <li>Formulated a quantitative vulnerability risk scorer using CVSS standards.</li>
+              <li>Authored detailed vulnerability reports with reproducer steps and patch recommendations.</li>
+              <li>Verified security patches through defect lifecycle validation procedures.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Techvolt -->
+        <div class="timeline-item fade-in">
+          <div class="tl-dot"></div>
+          <div class="timeline-card">
+            <span class="tl-date">2025</span>
+            <h3>Full Stack Development & Security Intern</h3>
+            <h4>Techvolt Software Pvt Ltd, Coimbatore</h4>
+            <ul>
+              <li>Identified and fixed <strong>5+ critical security flaws</strong> during development, reducing post-release issues by 15%.</li>
+              <li>Performed SAST reviews and source code auditing to eliminate injection threats.</li>
+              <li>Built modular React components with secure patterns, achieving <strong>95% unit test coverage</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       SECTION 6 — CREDENTIALS
+  ════════════════════════════════════════════════ -->
+  <section id="credentials" class="scene scene--pad" aria-label="Credentials">
+    <div class="scene-inner">
+      <header class="scene-header">
+        <span class="scene-num">05</span>
+        <h2 class="scene-title">Credentials</h2>
+        <div class="header-line"></div>
+      </header>
+
+      <div class="credentials-grid">
+        <!-- Certifications -->
+        <div class="cred-panel fade-in">
+          <h3 class="cred-panel-title">Certifications</h3>
+          <div class="panel-list">
+            <div class="cred-chip"><span class="chip-dot"></span>Ethical Hacker — Cisco</div>
+            <div class="cred-chip"><span class="chip-dot"></span>Introduction to Cybersecurity — Cisco</div>
+            <div class="cred-chip"><span class="chip-dot"></span>CCNA: Networking Essentials (Modules 1 &amp; 2) — Cisco</div>
+            <div class="cred-chip"><span class="chip-dot"></span>Cybersecurity Job Simulation — Deloitte</div>
+            <div class="cred-chip"><span class="chip-dot"></span>Prompt Engineering — Simplilearn</div>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="cred-panel fade-in">
+          <h3 class="cred-panel-title">Education</h3>
+          <div class="edu-card">
+            <h4>B.Tech, Information Technology</h4>
+            <p class="edu-meta">NPR College of Engineering and Technology, Dindigul</p>
+            <span class="edu-date">Graduated: May 2026</span>
+          </div>
+          <div class="edu-card">
+            <h4>Higher Secondary Certificate (HSC)</h4>
+            <p class="edu-meta">VHN Boys Higher Secondary School, Madurai</p>
+            <span class="edu-date">Graduated: 2022</span>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="cred-panel fade-in">
+          <h3 class="cred-panel-title">Achievements</h3>
+          <div class="edu-card">
+            <h4>🏆 Finalist — Digital &amp; Innovation Clinic 2025</h4>
+            <p class="edu-meta">CMTI, Bengaluru</p>
+            <p class="edu-detail">Presented a working prototype at the national final round.</p>
+          </div>
+          <div class="edu-card">
+            <h4>🥇 Prize Winner — Vihansa Symposium 2025</h4>
+            <p class="edu-meta">Paper Presentation &amp; Tech Quiz</p>
+            <p class="edu-detail">Won first prizes in technical writing and assessments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Interest Marquee ─── -->
+  <section id="marquee-section" class="scene" aria-hidden="true">
+    <div class="marquee-bar">
+      <div class="marquee-track">
+        <span>Python</span><span>·</span>
+        <span>Full Stack</span><span>·</span>
+        <span>React.js</span><span>·</span>
+        <span>Penetration Testing</span><span>·</span>
+        <span>Node.js</span><span>·</span>
+        <span>OWASP Top 10</span><span>·</span>
+        <span>Exploit Scripting</span><span>·</span>
+        <span>Biometric Security</span><span>·</span>
+        <span>REST APIs</span><span>·</span>
+      </div>
+      <div class="marquee-track" aria-hidden="true">
+        <span>Python</span><span>·</span>
+        <span>Full Stack</span><span>·</span>
+        <span>React.js</span><span>·</span>
+        <span>Penetration Testing</span><span>·</span>
+        <span>Node.js</span><span>·</span>
+        <span>OWASP Top 10</span><span>·</span>
+        <span>Exploit Scripting</span><span>·</span>
+        <span>Biometric Security</span><span>·</span>
+        <span>REST APIs</span><span>·</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       SECTION 7 — CONTACT
+  ════════════════════════════════════════════════ -->
+  <section id="contact" class="scene scene--pad scene--alt" aria-label="Contact">
+    <div class="scene-inner contact-wrap">
+      <header class="scene-header">
+        <span class="scene-num">06</span>
+        <h2 class="scene-title">Get In Touch</h2>
+        <div class="header-line"></div>
+      </header>
+
+      <p class="contact-lead fade-in">Have a project in mind or want to discuss opportunities? Let's connect.</p>
+
+      <div class="contact-split">
+        <!-- Contact Form -->
+        <div class="contact-form-card fade-in">
+          <div class="form-card-header">
+            <div class="repl-dots">
+              <span class="dot-red"></span>
+              <span class="dot-yellow"></span>
+              <span class="dot-green"></span>
+            </div>
+            <span class="repl-title">send_message.py</span>
+          </div>
+
+          <form id="contact-form" class="contact-form" autocomplete="off">
+            <div class="field">
+              <label for="form-name">Name</label>
+              <input type="text" id="form-name" required placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="form-email">Email</label>
+              <input type="email" id="form-email" required placeholder="your@email.com" />
+            </div>
+            <div class="field">
+              <label for="form-msg">Message</label>
+              <textarea id="form-msg" required placeholder="Tell me about your project..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary" id="btn-send">
+              <span>Send Message</span>
+            </button>
+          </form>
+
+          <!-- Animated Send Terminal -->
+          <div class="form-terminal-output" style="display: none;">
+            <div class="send-progress-bar"><div class="send-progress-fill"></div></div>
+            <div class="send-logs"></div>
+          </div>
+        </div>
+
+        <!-- Contact Links -->
+        <div class="contact-links">
+          <a href="mailto:sudalaimuthu9025@gmail.com" class="contact-tile" id="contact-email">
+            <span class="tile-icon">📧</span>
+            <strong>Email</strong>
+            <span>sudalaimuthu9025@gmail.com</span>
+          </a>
+          <a href="tel:+919025206059" class="contact-tile" id="contact-phone">
+            <span class="tile-icon">📱</span>
+            <strong>Phone</strong>
+            <span>+91 9025206059</span>
+          </a>
+          <a href="https://linkedin.com/in/sudalai-muthu-a-VPT" target="_blank" rel="noopener" class="contact-tile" id="contact-linkedin">
+            <span class="tile-icon">💼</span>
+            <strong>LinkedIn</strong>
+            <span>sudalai-muthu-a-vpt</span>
+          </a>
+          <a href="https://github.com/SudalaiMuthu9025" target="_blank" rel="noopener" class="contact-tile" id="contact-github">
+            <span class="tile-icon">🐙</span>
+            <strong>GitHub</strong>
+            <span>SudalaiMuthu9025</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-footer fade-in">
+        <span class="location">📍 Sivaganga, India</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ─── -->
+  <footer>
+    <p>&copy; 2026 Sudalai Muthu A &mdash; Built with passion &amp; precision</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

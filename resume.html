@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudalai Muthu A — Professional Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0a0a14;
+      --secondary: #22223b;
+      --accent: #00ff7f;      /* Cyber Green */
+      --cyan: #00e5ff;        /* Tactical Cyan */
+      --text: #2c2c35;
+      --text-muted: #555868;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --header-grad: linear-gradient(135deg, #07070f, #151528);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+      padding: 40px 20px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .resume-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    /* Header styling */
+    .header {
+      background: var(--header-grad);
+      color: #ffffff;
+      padding: 40px 48px;
+      position: relative;
+      border-bottom: 4px solid var(--accent);
+    }
+    .header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .header .tagline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-size: 12.5px;
+      color: #cfd2e6;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .contact-item a {
+      color: #cfd2e6;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-item a:hover {
+      color: var(--cyan);
+    }
+    .contact-item svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    /* Body Layout */
+    .body {
+      padding: 36px 48px 48px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+    }
+
+    .section {
+      margin-bottom: 28px;
+    }
+    .section:last-child {
+      margin-bottom: 0;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--secondary);
+      border-bottom: 2px solid var(--secondary);
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+
+    /* Executive Summary */
+    .summary-text {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      text-align: justify;
+    }
+
+    /* Experience & Projects Entries */
+    .entry {
+      margin-bottom: 18px;
+    }
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+    .entry-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .entry-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+    .entry-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+    .entry-tags {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg);
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .entry ul {
+      padding-left: 0;
+      list-style: none;
+    }
+    .entry ul li {
+      font-size: 12px;
+      line-height: 1.55;
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .entry ul li::before {
+      content: '▪';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 10px;
+      top: -0.5px;
+    }
+
+    /* Skills display */
+    .skills-block {
+      margin-bottom: 12px;
+    }
+    .skills-block:last-child {
+      margin-bottom: 0;
+    }
+    .skills-block h5 {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .skills-block p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Education card details */
+    .edu-entry {
+      margin-bottom: 12px;
+    }
+    .edu-entry:last-child {
+      margin-bottom: 0;
+    }
+    .edu-degree {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .edu-school {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .edu-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* Certifications displaying */
+    .cert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cert-item {
+      font-size: 12px;
+      padding-left: 14px;
+      position: relative;
+      color: var(--text);
+    }
+    .cert-item::before {
+      content: '▪';
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-size: 10px;
+    }
+
+    /* Print settings override */
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .resume-container {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+        margin: 0;
+        border-radius: 0;
+      }
+      .header {
+        padding: 30px 40px;
+      }
+      .body {
+        padding: 30px 40px;
+        gap: 30px;
+      }
+      .section {
+        page-break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      .header, .body {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+      .body {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume-container">
+    <!-- HEADER -->
+    <div class="header">
+      <h1>Sudalai Muthu A</h1>
+      <div class="tagline">Penetration Tester | VAPT Engineer | Security Analyst | Ethical Hacker</div>
+      <div class="contact-row">
+        <!-- Email -->
+        <span class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <a href="mailto:sudalaimuthu9025@gmail.com">sudalaimuthu9025@gmail.com</a>
+        </span>
+        <!-- Phone -->
+        <span class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.07 21 3 13.93 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.1.31.03.66-.25 1.02l-2.2 2.2z"/></svg>
+          <a href="tel:+919025206059">+91 9025206059</a>
+        </span>
+        <!-- Address -->
+        <span class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+          <span>Sivaganga, India</span>
+        </span>
+        <!-- LinkedIn -->
+        <span class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <a href="https://linkedin.com/in/sudalai-muthu-a-VPT" target="_blank">linkedin.com/in/sudalai-muthu-a-VPT</a>
+        </span>
+        <!-- GitHub -->
+        <span class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
+          <a href="https://github.com/SudalaiMuthu9025" target="_blank">github.com/SudalaiMuthu9025</a>
+        </span>
+      </div>
+    </div>
+
+    <!-- BODY -->
+    <div class="body">
+      <!-- LEFT COLUMN -->
+      <div class="left-col">
+        <!-- EXECUTIVE SUMMARY -->
+        <div class="section">
+          <div class="section-title">Executive Summary</div>
+          <p class="summary-text">
+            Certified Ethical Hacker and B.Tech Information Technology graduate with hands-on experience in Penetration Testing, VAPT, vulnerability assessment, and pentest automation. Proven expertise in chain discovery, risk scoring, JSON-based vulnerability reporting, and exploit scripting using Python. Skilled in OWASP Top 10, network reconnaissance, web application security, and IoT security assessment. Developed FabioPay, a published anti-spoofing biometric security system using active liveness detection to defeat deepfake and replay attacks. Seeking a Penetration Tester or Security Analyst role to identify and eliminate vulnerabilities across web applications, networks, and critical infrastructure.
+          </p>
+        </div>
+
+        <!-- PROJECTS -->
+        <div class="section">
+          <div class="section-title">Technical Projects</div>
+          
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-title">FabioPay — Anti-Spoofing Biometric Payment Security System</span>
+              <span class="entry-date">2026</span>
+            </div>
+            <div class="entry-tags">Python · MediaPipe · OpenCV</div>
+            <ul>
+              <li>Built an active liveness detection system (Simon Says) to defeat deepfake, photo, and video replay spoofing attacks on payment authorization.</li>
+              <li>Integrated MediaPipe 468-point 3D facial landmark mesh computing EAR, MAR, and head pose at 30 FPS on standard CPU hardware.</li>
+              <li>Designed adaptive risk-based challenge model triggering biometric verification above configurable transaction thresholds.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-title">Nox Gallery — Secure Web Application</span>
+              <span class="entry-date">2025</span>
+            </div>
+            <div class="entry-tags">React.js · Node.js · REST API</div>
+            <ul>
+              <li>Mitigated XSS and SQL Injection vulnerabilities through input validation and CSP headers, achieving 100% OWASP basic compliance.</li>
+              <li>Configured HTTPS/TLS and HSTS on cloud deployment — zero security incidents during penetration testing.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-title">Baxsys — Secure Data Processing System</span>
+              <span class="entry-date">2024</span>
+            </div>
+            <div class="entry-tags">Python</div>
+            <ul>
+              <li>Implemented injection-resistant input validation and secure error handling, achieving 95% output accuracy.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ACHIEVEMENTS -->
+        <div class="section">
+          <div class="section-title">Achievements</div>
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-title">🏆 Finalist, Digital & Innovation Clinic 2025</span>
+              <span class="entry-date">CMTI, Bengaluru</span>
+            </div>
+            <ul>
+              <li>Presented a working cybersecurity prototype in the national final round.</li>
+            </ul>
+          </div>
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-title">🥇 Prize Winner, Vihansa Technical Symposium 2025</span>
+              <span class="entry-date">Symposium</span>
+            </div>
+            <ul>
+              <li>First prize awards in Paper Presentation and Technical Quiz.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right-col">
+        <!-- SKILLS -->
+        <div class="section">
+          <div class="section-title">Technical Arsenal</div>
+          <div class="skills-block">
+            <h5>Offensive Security</h5>
+            <p>Penetration Testing, VAPT, OWASP Top 10, Reconnaissance, Chain Discovery, Exploitation, Privilege Escalation, Social Engineering, SAST/DAST, Post-Exploitation</p>
+          </div>
+          <div class="skills-block">
+            <h5>Security Tools</h5>
+            <p>Kali Linux, Nmap, Burp Suite, Wireshark, Metasploit Framework, Dirb/Gobuster, John the Ripper, Nikto, Netcat</p>
+          </div>
+          <div class="skills-block">
+            <h5>Pentest Automation</h5>
+            <p>Python (Exploit Scripting, VAPT Automation), JSON Processing & Reporting, Risk Scoring & Prioritization, Bash/Shell Scripting, SQL Injection Testing</p>
+          </div>
+          <div class="skills-block">
+            <h5>Defensive Security</h5>
+            <p>Honeypot Deployment, Deception Technology, Intrusion Detection, Threat Intelligence, Incident Response, Vulnerability Lifecycle Management</p>
+          </div>
+          <div class="skills-block">
+            <h5>Networking & OS</h5>
+            <p>TCP/IP, OSI Model, DNS, HTTP/HTTPS, SSH, FTP, Packet Analysis, MQTT, CoAP, Kali Linux, Debian/Ubuntu, Windows Internals</p>
+          </div>
+        </div>
+
+        <!-- EXPERIENCE -->
+        <div class="section">
+          <div class="section-title">Field Experience</div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-title">VAPT Intern — Cyart</span>
+              <span class="entry-date">2026 — Present</span>
+            </div>
+            <ul>
+              <li>Conducted end-to-end VAPT engagements — performing reconnaissance, enumeration, exploitation, and reporting on target systems.</li>
+              <li>Built a Python-based chain discovery automation tool for automated reconnaissance and vulnerability chaining.</li>
+              <li>Developed a JSON pipeline to parse and normalize scan output into standardized reports.</li>
+              <li>Retested patched components to confirm successful closure.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-title">Full Stack & Security Intern — Techvolt</span>
+              <span class="entry-date">2025</span>
+            </div>
+            <ul>
+              <li>Remediated 5+ vulnerabilities, reducing incidents by 15%.</li>
+              <li>Performed SAST reviews to detect injection flaws before release.</li>
+              <li>Achieved 95% test coverage in production deployment.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-title">IoT Security Intern — Gateway Software</span>
+              <span class="entry-date">2024</span>
+            </div>
+            <ul>
+              <li>Patched vulnerabilities across MQTT, HTTP, and CoAP.</li>
+              <li>Traffic analysis using Wireshark for 5 attack vectors.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="section">
+          <div class="section-title">Education</div>
+          <div class="edu-entry">
+            <div class="edu-degree">B.Tech, Information Technology</div>
+            <div class="edu-school">NPR College of Engineering & Technology, Dindigul</div>
+            <div class="edu-date">Graduated: May 2026</div>
+          </div>
+          <div class="edu-entry">
+            <div class="edu-degree">Higher Secondary Certificate (HSC)</div>
+            <div class="edu-school">VHN Boys HSS, Madurai</div>
+            <div class="edu-date">Graduated: 2022</div>
+          </div>
+        </div>
+
+        <!-- CERTIFICATIONS -->
+        <div class="section">
+          <div class="section-title">Certifications</div>
+          <div class="cert-list">
+            <div class="cert-item">Ethical Hacker — Cisco</div>
+            <div class="cert-item">Introduction to Cybersecurity — Cisco</div>
+            <div class="cert-item">CCNA: Networking Essentials — Cisco</div>
+            <div class="cert-item">Cybersecurity Job Simulation — Deloitte</div>
+            <div class="cert-item">Prompt Engineering — Simplilearn</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
